@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hot Beans — Learn More</title>
+  <link rel="stylesheet" href="mystyle.css">
+</head>
+<body>
+
+  <button class="burger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="sidebar-overlay"></div>
+  <button class="sidebar-toggle"><span class="arrow">◀</span></button>
+
+  <aside class="sidebar">
+    <div class="logo">Hot<span>Beans</span></div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="learnmore.html">Learn More</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="Jobspecification.html">Job Specification</a></li>
+        <li><a href="team.html">About Us</a></li>
+        <li><a href="appliction.html">Application</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <div class="learnmore-container">
+
+    <!-- HERO -->
+    <section class="hero lm-hero">
+      <div class="tag">Sustainable Tech</div>
+      <h1>About Hot Beans <span class="accent">Web</span></h1>
+      <p>Modern, responsive, and sustainable digital solutions — built responsibly.</p>
+    </section>
+
+    <!-- ABOUT WITH IMAGE -->
+    <section class="about-section lm-about fade-in">
+      <img src="greencomputer.jpg" alt="About Hot Beans" class="about-img">
+      <div class="about-text">
+        <div class="tag">Our Mission</div>
+        <h1>About Hot Beans Web</h1>
+        <p>
+          Hot Beans Web is committed to building modern, responsive and sustainable digital solutions.
+          Our mission is to create websites that not only perform well, but also reduce environmental
+          impact through efficient design and development practices.
+        </p>
+      </div>
+    </section>
+
+    <section class="lm-section fade-in">
+      <h2>Sustainable Web Development at Hot Beans Web</h2>
+      <p>
+        At Hot Beans Web, sustainability is at the heart of everything we create. We believe modern
+        websites should not only look good and perform well, but also minimise their environmental
+        impact. Our developers follow energy‑efficient coding practices, optimise images and scripts
+        to reduce data transfer, and use green hosting providers that run on renewable energy.
+      </p>
+      <p>
+        We design every page with performance and accessibility in mind, ensuring faster load times,
+        lower carbon emissions, and a better experience for all users. By choosing lightweight
+        frameworks, clean code, and responsible design choices, we help businesses reduce their
+        digital footprint while still delivering high‑quality web solutions.
+      </p>
+    </section>
+
+    <section class="lm-section fade-in fade-in-delay-1">
+      <h2>Our Sustainable Practices</h2>
+      <ul class="lm-list">
+        <li>Using renewable‑energy powered hosting providers</li>
+        <li>Compressing images and media to reduce data usage</li>
+        <li>Writing clean, efficient code to lower processing power</li>
+        <li>Reducing unnecessary scripts and heavy frameworks</li>
+        <li>Designing lightweight, fast‑loading pages</li>
+        <li>Encouraging dark‑mode friendly colour schemes</li>
+      </ul>
+    </section>
+
+    <section class="lm-section fade-in">
+      <h2>Reducing Digital Carbon Footprint</h2>
+      <p>Every website produces carbon emissions through data transfer, server usage and device processing. At Hot Beans Web, we actively reduce this by:</p>
+      <ul class="lm-list">
+        <li>Minimising page size and HTTP requests</li>
+        <li>Optimising CSS and JavaScript files</li>
+        <li>Using caching to reduce repeated downloads</li>
+        <li>Choosing efficient fonts and limiting external resources</li>
+      </ul>
+    </section>
+
+    <section class="lm-section fade-in fade-in-delay-1">
+      <h2>Why Sustainability Matters in Web Development</h2>
+      <p>The internet contributes to global carbon emissions, and as websites grow heavier, their environmental impact increases. Sustainable web development helps:</p>
+      <ul class="lm-list">
+        <li>Lower energy consumption</li>
+        <li>Improve website performance</li>
+        <li>Enhance user experience</li>
+        <li>Support global environmental goals</li>
+      </ul>
+    </section>
+
+    <section class="lm-section fade-in" style="padding-bottom:64px;">
+      <h2>Our Commitment to Green Technology</h2>
+      <p>
+        Hot Beans Web is committed to continuous improvement. We regularly review our development
+        processes, adopt new eco‑friendly technologies, and train our developers in sustainable
+        practices. Our goal is to lead the industry in responsible, environmentally conscious web
+        development.
+      </p>
+      <div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="courses.html" class="btn">View Courses</a>
+        <a href="appliction.html" class="btn btn-ghost">Apply Now</a>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    const sidebar  = document.querySelector('.sidebar');
+    const overlay  = document.querySelector('.sidebar-overlay');
+    const burger   = document.querySelector('.burger');
+    const toggle   = document.querySelector('.sidebar-toggle');
+    const isMobile = () => window.innerWidth <= 700;
+    function openSidebar()  { sidebar.classList.add('open'); overlay.classList.add('visible'); burger.classList.add('open'); }
+    function closeSidebar() { sidebar.classList.remove('open'); overlay.classList.remove('visible'); burger.classList.remove('open'); }
+    burger.addEventListener('click', () => sidebar.classList.contains('open') ? closeSidebar() : openSidebar());
+    overlay.addEventListener('click', closeSidebar);
+    toggle.addEventListener('click', () => document.body.classList.toggle('sidebar-closed'));
+    document.querySelectorAll('.sidebar a').forEach(a => { a.addEventListener('click', () => { if (isMobile()) closeSidebar(); }); });
+    const current = window.location.pathname.split('/').pop();
+    document.querySelectorAll('.sidebar a').forEach(a => { if (a.getAttribute('href') === current) a.classList.add('active'); });
+    const observer = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.12 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

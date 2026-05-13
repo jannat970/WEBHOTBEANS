@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hot Beans — Job Specification</title>
+  <link rel="stylesheet" href="mystyle.css">
+</head>
+<body>
+
+  <button class="burger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="sidebar-overlay"></div>
+  <button class="sidebar-toggle"><span class="arrow">◀</span></button>
+
+  <aside class="sidebar">
+    <div class="logo">Hot<span>Beans</span></div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="learnmore.html">Learn More</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="Jobspecification.html">Job Specification</a></li>
+        <li><a href="team.html">About Us</a></li>
+        <li><a href="appliction.html">Application</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <div class="content">
+
+    <div class="job-header">
+      <div class="tag">Open Role</div>
+      <h1>Web Developer Role Overview</h1>
+      <p>Your journey into professional web development starts here.</p>
+      <a href="appliction.html" class="btn" style="margin-top:24px;display:inline-flex;">Apply Now</a>
+    </div>
+
+    <div class="job-section fade-in" style="margin-top:40px;">
+      <h2>Key Responsibilities</h2>
+      <ul>
+        <li>Develop responsive, high-performance websites and web applications.</li>
+        <li>Collaborate with UI/UX designers to refine user experience.</li>
+        <li>Integrate APIs and backend services.</li>
+        <li>Maintain code quality through testing and documentation.</li>
+        <li>Optimise for speed, accessibility, and SEO.</li>
+      </ul>
+    </div>
+
+    <div class="job-section fade-in fade-in-delay-1">
+      <h2>Required Skills</h2>
+      <ul>
+        <li>Proficiency in HTML5, CSS3, and JavaScript (ES6+).</li>
+        <li>Experience with responsive and mobile-first design.</li>
+        <li>Familiarity with version control (Git).</li>
+        <li>Understanding of web performance and accessibility standards.</li>
+        <li>Ability to work collaboratively in an agile team.</li>
+      </ul>
+    </div>
+
+    <div class="job-section fade-in fade-in-delay-2">
+      <h2>Typical Work Hours</h2>
+      <p>Monday to Friday &bull; 9:00 AM – 5:00 PM &bull; Hybrid working available</p>
+    </div>
+
+    <div class="job-section fade-in">
+      <h2>Salary &amp; Benefits</h2>
+      <ul>
+        <li>Competitive salary based on experience.</li>
+        <li>25 days annual leave plus public holidays.</li>
+        <li>Ongoing training and professional development budget.</li>
+        <li>Flexible and hybrid working options.</li>
+        <li>Green pension scheme and eco-friendly company perks.</li>
+      </ul>
+    </div>
+
+    <h2 class="section-title fade-in">Find More Opportunities</h2>
+
+    <div class="job-links">
+
+      <div class="job-box fade-in">
+        <img src="indeed logo.webp" alt="Indeed">
+        <h3>Indeed</h3>
+        <p>Find thousands of web developer roles.</p>
+        <a href="https://indeed.com" target="_blank">indeed.com ↗</a>
+      </div>
+
+      <div class="job-box fade-in fade-in-delay-1">
+        <img src="linkedin logo.webp" alt="LinkedIn">
+        <h3>LinkedIn</h3>
+        <p>Connect with employers and apply instantly.</p>
+        <a href="https://linkedin.com" target="_blank">linkedin.com ↗</a>
+      </div>
+
+      <div class="job-box fade-in fade-in-delay-2">
+        <img src="REED logo.webp" alt="Reed">
+        <h3>Reed</h3>
+        <p>Explore UK‑based tech and web roles.</p>
+        <a href="https://reed.co.uk" target="_blank">reed.co.uk ↗</a>
+      </div>
+
+    </div>
+
+    <div style="padding:0 48px 64px;">
+      <a href="appliction.html" class="btn">Apply to Hot Beans →</a>
+    </div>
+
+  </div>
+
+  <script>
+    const sidebar  = document.querySelector('.sidebar');
+    const overlay  = document.querySelector('.sidebar-overlay');
+    const burger   = document.querySelector('.burger');
+    const toggle   = document.querySelector('.sidebar-toggle');
+    const isMobile = () => window.innerWidth <= 700;
+    function openSidebar()  { sidebar.classList.add('open'); overlay.classList.add('visible'); burger.classList.add('open'); }
+    function closeSidebar() { sidebar.classList.remove('open'); overlay.classList.remove('visible'); burger.classList.remove('open'); }
+    burger.addEventListener('click', () => sidebar.classList.contains('open') ? closeSidebar() : openSidebar());
+    overlay.addEventListener('click', closeSidebar);
+    toggle.addEventListener('click', () => document.body.classList.toggle('sidebar-closed'));
+    document.querySelectorAll('.sidebar a').forEach(a => { a.addEventListener('click', () => { if (isMobile()) closeSidebar(); }); });
+    const current = window.location.pathname.split('/').pop();
+    document.querySelectorAll('.sidebar a').forEach(a => { if (a.getAttribute('href') === current) a.classList.add('active'); });
+    const observer = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.12 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

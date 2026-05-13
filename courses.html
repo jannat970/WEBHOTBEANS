@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hot Beans — Courses</title>
+  <link rel="stylesheet" href="mystyle.css">
+</head>
+<body>
+
+  <button class="burger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="sidebar-overlay"></div>
+  <button class="sidebar-toggle"><span class="arrow">◀</span></button>
+
+  <aside class="sidebar">
+    <div class="logo">Hot<span>Beans</span></div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="learnmore.html">Learn More</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="Jobspecification.html">Job Specification</a></li>
+        <li><a href="team.html">About Us</a></li>
+        <li><a href="appliction.html">Application</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <div class="content">
+
+    <section class="hero">
+      <div class="tag">Learning Paths</div>
+      <h1>Grow Your Web<br><span class="accent">Development Skills</span></h1>
+      <p>Learn industry‑standard tools, build real projects, and start your tech career.</p>
+      <div style="display:flex;gap:12px;margin-top:28px;flex-wrap:wrap;">
+        <a href="appliction.html" class="btn">Start Learning</a>
+        <a href="Jobspecification.html" class="btn btn-ghost">View Roles</a>
+      </div>
+    </section>
+
+    <!-- FEATURED -->
+    <section class="featured fade-in">
+      <img src="computer.jpg" alt="Featured Course">
+      <div>
+        <div class="tag">Featured</div>
+        <h2>HTML &amp; CSS Mastery</h2>
+        <p>Build beautiful, responsive websites from scratch using HTML5 and modern CSS techniques. The perfect starting point for any aspiring web developer.</p>
+        <a href="https://www.codecademy.com/resources/docs/html" target="_blank" class="btn">Enroll Now</a>
+      </div>
+    </section>
+
+    <!-- FILTERS -->
+    <div class="filters fade-in">
+      <button class="filter active" data-filter="all">All</button>
+      <button class="filter" data-filter="beginner">Beginner</button>
+      <button class="filter" data-filter="intermediate">Intermediate</button>
+      <button class="filter" data-filter="design">Design</button>
+      <button class="filter" data-filter="development">Development</button>
+    </div>
+
+    <h2 class="section-title fade-in">Available Courses</h2>
+
+    <div class="course-grid">
+
+      <a href="https://www.codecademy.com/resources/docs/html" target="_blank" class="course-link fade-in" data-category="beginner development">
+        <div class="course-card">
+          <img src="HTML.CSS.jpg" alt="HTML & CSS">
+          <h3>HTML &amp; CSS Fundamentals</h3>
+          <p>Learn how to create web pages using HTML and style them with CSS.</p>
+          <div class="stats"><span>4 weeks</span><span>Beginner</span></div>
+        </div>
+      </a>
+
+      <a href="https://www.codecademy.com/catalog/language/javascript" target="_blank" class="course-link fade-in fade-in-delay-1" data-category="beginner development">
+        <div class="course-card">
+          <img src="javascript.jpg" alt="JavaScript">
+          <h3>JavaScript Essentials</h3>
+          <p>Understand variables, functions, events, and DOM manipulation.</p>
+          <div class="stats"><span>5 weeks</span><span>Beginner–Intermediate</span></div>
+        </div>
+      </a>
+
+      <a href="https://www.figma.com/" target="_blank" class="course-link fade-in fade-in-delay-2" data-category="beginner design">
+        <div class="course-card">
+          <img src="UXUI.jpg" alt="UI/UX Design">
+          <h3>UI/UX Design Basics</h3>
+          <p>Discover how to design user‑friendly and visually attractive websites.</p>
+          <div class="stats"><span>3 weeks</span><span>Beginner</span></div>
+        </div>
+      </a>
+
+      <a href="https://www.w3schools.com/sql/" target="_blank" class="course-link fade-in" data-category="intermediate development">
+        <div class="course-card">
+          <img src="database.jpg" alt="Databases">
+          <h3>Introduction to Databases</h3>
+          <p>Learn how databases store information and support web applications.</p>
+          <div class="stats"><span>4 weeks</span><span>Intermediate</span></div>
+        </div>
+      </a>
+
+      <a href="https://www.php.net/manual/en/index.php" target="_blank" class="course-link fade-in fade-in-delay-1" data-category="intermediate development">
+        <div class="course-card">
+          <img src="PHP&MYSQL.jpg" alt="PHP & MySQL">
+          <h3>PHP &amp; MySQL Development</h3>
+          <p>Build dynamic websites using server‑side programming and databases.</p>
+          <div class="stats"><span>6 weeks</span><span>Intermediate</span></div>
+        </div>
+      </a>
+
+      <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design" target="_blank" class="course-link fade-in fade-in-delay-2" data-category="intermediate design development">
+        <div class="course-card">
+          <img src="WEBDESIGN.jpg" alt="Responsive Design">
+          <h3>Responsive Web Design</h3>
+          <p>Create websites that look professional on desktop, tablet, and mobile.</p>
+          <div class="stats"><span>4 weeks</span><span>Intermediate</span></div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <script>
+    const sidebar  = document.querySelector('.sidebar');
+    const overlay  = document.querySelector('.sidebar-overlay');
+    const burger   = document.querySelector('.burger');
+    const toggle   = document.querySelector('.sidebar-toggle');
+    const isMobile = () => window.innerWidth <= 700;
+    function openSidebar()  { sidebar.classList.add('open'); overlay.classList.add('visible'); burger.classList.add('open'); }
+    function closeSidebar() { sidebar.classList.remove('open'); overlay.classList.remove('visible'); burger.classList.remove('open'); }
+    burger.addEventListener('click', () => sidebar.classList.contains('open') ? closeSidebar() : openSidebar());
+    overlay.addEventListener('click', closeSidebar);
+    toggle.addEventListener('click', () => document.body.classList.toggle('sidebar-closed'));
+    document.querySelectorAll('.sidebar a').forEach(a => { a.addEventListener('click', () => { if (isMobile()) closeSidebar(); }); });
+    const current = window.location.pathname.split('/').pop();
+    document.querySelectorAll('.sidebar a').forEach(a => { if (a.getAttribute('href') === current) a.classList.add('active'); });
+    const observer = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.12 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Filter logic
+    document.querySelectorAll('.filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        document.querySelectorAll('.course-link').forEach(card => {
+          const cat = card.dataset.category || '';
+          card.style.display = (f === 'all' || cat.includes(f)) ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>

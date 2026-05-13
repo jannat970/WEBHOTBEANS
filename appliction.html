@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hot Beans — Job Application</title>
+  <link rel="stylesheet" href="mystyle.css">
+</head>
+<body>
+
+  <button class="burger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="sidebar-overlay"></div>
+  <button class="sidebar-toggle"><span class="arrow">◀</span></button>
+
+  <aside class="sidebar">
+    <div class="logo">Hot<span>Beans</span></div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="learnmore.html">Learn More</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="Jobspecification.html">Job Specification</a></li>
+        <li><a href="team.html">About Us</a></li>
+        <li><a href="appliction.html">Application</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <div class="content">
+
+    <div class="form-header">
+      <div class="tag">We're Hiring</div>
+      <h1>Job Application</h1>
+      <p>Join Hot Beans and start your journey in modern web development.</p>
+    </div>
+
+    <form class="application-form fade-in" id="appForm" onsubmit="handleSubmit(event)">
+
+      <label for="name">Full Name</label>
+      <input type="text" id="name" placeholder="Enter your full name" required>
+
+      <label for="email">Email Address</label>
+      <input type="email" id="email" placeholder="Enter your email" required>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" placeholder="Create a password" required minlength="8">
+
+      <label for="confirm">Confirm Password</label>
+      <input type="password" id="confirm" placeholder="Re-enter your password" required>
+
+      <label for="role">Choose Your Role</label>
+      <select id="role" required>
+        <option value="">Select a role…</option>
+        <option>Student</option>
+        <option>Junior Developer</option>
+        <option>Web Designer</option>
+        <option>Frontend Developer</option>
+      </select>
+
+      <label for="message">Cover Message</label>
+      <textarea id="message" placeholder="Tell us about yourself and why you'd like to join Hot Beans…"></textarea>
+
+      <div id="formError" style="color:#ff6b6b;font-size:0.85rem;display:none;"></div>
+
+      <button type="submit" id="submitBtn">Submit Application</button>
+
+    </form>
+
+    <!-- Success message (hidden by default) -->
+    <div id="successMsg" style="display:none;max-width:620px;margin:48px auto;padding:40px;background:var(--bg2);border:1px solid var(--accent);border-radius:16px;text-align:center;">
+      <div style="font-size:2.5rem;margin-bottom:16px;">✅</div>
+      <h2 style="font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:700;margin-bottom:10px;">Application Submitted!</h2>
+      <p style="color:var(--text-muted);margin-bottom:24px;">Thanks for applying to Hot Beans. We'll be in touch soon.</p>
+      <a href="index.html" class="btn">Back to Home</a>
+    </div>
+
+  </div>
+
+  <script>
+    const sidebar  = document.querySelector('.sidebar');
+    const overlay  = document.querySelector('.sidebar-overlay');
+    const burger   = document.querySelector('.burger');
+    const toggle   = document.querySelector('.sidebar-toggle');
+    const isMobile = () => window.innerWidth <= 700;
+    function openSidebar()  { sidebar.classList.add('open'); overlay.classList.add('visible'); burger.classList.add('open'); }
+    function closeSidebar() { sidebar.classList.remove('open'); overlay.classList.remove('visible'); burger.classList.remove('open'); }
+    burger.addEventListener('click', () => sidebar.classList.contains('open') ? closeSidebar() : openSidebar());
+    overlay.addEventListener('click', closeSidebar);
+    toggle.addEventListener('click', () => document.body.classList.toggle('sidebar-closed'));
+    document.querySelectorAll('.sidebar a').forEach(a => { a.addEventListener('click', () => { if (isMobile()) closeSidebar(); }); });
+    const current = window.location.pathname.split('/').pop();
+    document.querySelectorAll('.sidebar a').forEach(a => { if (a.getAttribute('href') === current) a.classList.add('active'); });
+    const observer = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.12 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      const pw  = document.getElementById('password').value;
+      const cpw = document.getElementById('confirm').value;
+      const err = document.getElementById('formError');
+      if (pw !== cpw) {
+        err.textContent = 'Passwords do not match. Please try again.';
+        err.style.display = 'block';
+        return;
+      }
+      err.style.display = 'none';
+      document.getElementById('appForm').style.display = 'none';
+      document.getElementById('successMsg').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>

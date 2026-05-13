@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hot Beans — About Us</title>
+  <link rel="stylesheet" href="mystyle.css">
+</head>
+<body>
+
+  <button class="burger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="sidebar-overlay"></div>
+  <button class="sidebar-toggle"><span class="arrow">◀</span></button>
+
+  <aside class="sidebar">
+    <div class="logo">Hot<span>Beans</span></div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="learnmore.html">Learn More</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="Jobspecification.html">Job Specification</a></li>
+        <li><a href="team.html">About Us</a></li>
+        <li><a href="appliction.html">Application</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <div class="content">
+
+    <div class="about-section team-header">
+      <div class="tag">The People</div>
+      <h1>About Us</h1>
+      <p>Meet the professionals who build Hot Beans Future Technology Web.</p>
+    </div>
+
+    <div class="team-grid">
+
+      <div class="team-card fade-in">
+        <img src="Business man.PNG" alt="Marquis Jacob">
+        <h3>Marquis Jacob</h3>
+        <h4>CEO &amp; Founder</h4>
+        <p>I am Marquis Jacob, CEO and Founder of Hot Beans Future Technology Web.</p>
+        <p class="email">MarquisJacob@gmail.com</p>
+        <button onclick="window.location.href='mailto:MarquisJacob@gmail.com'">Contact</button>
+      </div>
+
+      <div class="team-card fade-in fade-in-delay-1">
+        <img src="Team member 1.PNG" alt="Rowan Clinton">
+        <h3>Rowan Clinton</h3>
+        <h4>Web Developer</h4>
+        <p>I am Rowan Clinton, currently working as a web developer at Hot Beans Future Technology Web.</p>
+        <p class="email">RowanClinton93@gmail.com</p>
+        <button onclick="window.location.href='mailto:RowanClinton93@gmail.com'">Contact</button>
+      </div>
+
+      <div class="team-card fade-in fade-in-delay-2">
+        <img src="Business woman.PNG" alt="Layna Kenis">
+        <h3>Layna Kenis</h3>
+        <h4>Web Designer</h4>
+        <p>I am Layna Kenis, a web designer who creates modern websites for Hot Beans Future Technology Web.</p>
+        <p class="email">LaynaKenis20@gmail.com</p>
+        <button onclick="window.location.href='mailto:LaynaKenis20@gmail.com'">Contact</button>
+      </div>
+
+    </div>
+
+    <!-- JOIN CTA -->
+    <div style="text-align:center;padding:0 48px 64px;background:var(--bg2);margin:48px;border-radius:16px;border:1px solid var(--border);">
+      <div style="padding:40px 0 0;">
+        <div class="tag">Join the Team</div>
+        <h2 style="font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:700;margin:12px 0;">Want to work with us?</h2>
+        <p style="color:var(--text-muted);max-width:480px;margin:0 auto 24px;line-height:1.7;">We're always looking for talented developers and designers to join our growing team.</p>
+        <a href="appliction.html" class="btn">Apply Now</a>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const sidebar  = document.querySelector('.sidebar');
+    const overlay  = document.querySelector('.sidebar-overlay');
+    const burger   = document.querySelector('.burger');
+    const toggle   = document.querySelector('.sidebar-toggle');
+    const isMobile = () => window.innerWidth <= 700;
+    function openSidebar()  { sidebar.classList.add('open'); overlay.classList.add('visible'); burger.classList.add('open'); }
+    function closeSidebar() { sidebar.classList.remove('open'); overlay.classList.remove('visible'); burger.classList.remove('open'); }
+    burger.addEventListener('click', () => sidebar.classList.contains('open') ? closeSidebar() : openSidebar());
+    overlay.addEventListener('click', closeSidebar);
+    toggle.addEventListener('click', () => document.body.classList.toggle('sidebar-closed'));
+    document.querySelectorAll('.sidebar a').forEach(a => { a.addEventListener('click', () => { if (isMobile()) closeSidebar(); }); });
+    const current = window.location.pathname.split('/').pop();
+    document.querySelectorAll('.sidebar a').forEach(a => { if (a.getAttribute('href') === current) a.classList.add('active'); });
+    const observer = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.12 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
